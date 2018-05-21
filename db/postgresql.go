@@ -36,6 +36,7 @@ type pgDb struct {
 	sqlSelectPerson *sql.Stmt
 	sqlExistsPerson *sql.Stmt
 	sqlUpdatePerson *sql.Stmt
+	sqlInsertAdmin *sql.Stmt
 
 	sqlSelectHometasks *sqlx.Stmt
 	sqlInsertHometask *sql.Stmt
@@ -50,6 +51,7 @@ type pgDb struct {
 	sqlInsertCell *sql.Stmt
 	sqlDeleteCell *sql.Stmt
 	sqlGetScore *sqlx.Stmt
+	sqlGetScoresOfUserInTerm *sqlx.Stmt
 
 	sqlSelectSubmissions *sqlx.Stmt
 	sqlInsertSubmission *sql.Stmt
@@ -65,16 +67,36 @@ type pgDb struct {
 	sqlSelectCourses *sqlx.Stmt
 	sqlInsertCourse *sql.Stmt
 	sqlDeleteCourse *sql.Stmt
+	sqlSelectCoursesOfTeacher *sqlx.Stmt
+	sqlSelectActiveCourses *sqlx.Stmt
+	sqlSelectNonActiveCourses *sqlx.Stmt
+	sqlSelectActiveCoursesOfTeacher *sqlx.Stmt
+	sqlSelectActiveCoursesWithName *sqlx.Stmt
+	sqlSelectNonActiveCoursesWithName *sqlx.Stmt
+	sqlSelectCourse *sqlx.Stmt
+	sqlSelectCourseName *sql.Stmt
+	sqlSelectTermsNumber *sql.Stmt
 
 	sqlSelectTerms *sqlx.Stmt
 	sqlInsertTerm *sql.Stmt
 	sqlDeleteTerm *sql.Stmt
 	sqlSelectTermsFromCourse *sqlx.Stmt
+	sqlSelectTermId *sql.Stmt
 
 	sqlSelectEnrollment *sqlx.Stmt
 	sqlInsertEnrollment *sql.Stmt
 	sqlUpdateEnrollment *sql.Stmt
 	sqlSelectEnrollmentsToTerm *sqlx.Stmt
+
+	sqlInsertConnection *sql.Stmt
+	sqlDeleteConnection *sql.Stmt
+	sqlSelectCoursesOfStudent *sqlx.Stmt
+	sqlSelectStudentsFromTerm *sqlx.Stmt
+	sqlExistsConnection *sqlx.Stmt
+
+	sqlInsertTaskConnection *sql.Stmt
+	sqlDeleteTaskConnection *sql.Stmt
+	sqlSelectTasksInTerm *sqlx.Stmt
 }
 
 func (p *pgDb) createTablesIfNotExist() error {
@@ -103,6 +125,12 @@ func (p *pgDb) createTablesIfNotExist() error {
 		return err
 	}
 	if err := p.createTableEnrollment(); err != nil {
+		return err
+	}
+	if err := p.createTableFollows(); err != nil {
+		return err
+	}
+	if err := p.createTableTaskConnection(); err != nil {
 		return err
 	}
 	return nil
@@ -134,6 +162,12 @@ func (p *pgDb) createSqlStatements() error {
 		return err
 	}
 	if err := p.prepareEnrollmentSqlStatements(); err != nil {
+		return err
+	}
+	if err := p.prepareFollowsSqlStatements(); err != nil {
+		return err
+	}
+	if err := p.prepareTaskConnectionSqlStatements(); err != nil {
 		return err
 	}
 	return nil

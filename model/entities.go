@@ -5,7 +5,6 @@ import (
 	"log"
 	"time"
 	"os"
-	_"encoding/xml"
 )
 
 
@@ -29,6 +28,12 @@ type EntryData struct {
 
 type UserInfo struct {
 	FirstName, Surname, Email, Type string
+	Userid int
+}
+
+type UserName struct {
+	FirstName, Surname string
+	Userid int
 }
 
 type Hometask struct {
@@ -43,6 +48,7 @@ type Problem struct {
 	Hometaskid 	int
 	Statement 	string
 	Maxscore	int
+	Num 		int
 }
 
 type Link struct {
@@ -50,6 +56,7 @@ type Link struct {
 	Hometaskid 	int
 	Url	 		string
 	Linkname	string
+	Num 		int
 }
 
 type Cell struct {
@@ -73,6 +80,16 @@ type Course struct {
 	Name 		string
 	Groupname 	string
 	Teacherid 	int
+	Active 		bool
+}
+
+type CourseInfo struct {
+	Courseid 			int
+	Name 				string
+	Groupname 			string
+	Firstname 			string
+	Surname 			string
+	TermsNumber 		int
 }
 
 type Term struct {
@@ -87,4 +104,38 @@ type Enrollment struct {
 	Termid int
 	Userid int
 	State string
+}
+
+type ConnectionTermUser struct {
+	Termid int
+	Userid int
+}
+
+type ConnectionTermTask struct {
+	Termid int
+	Hometaskid int
+	Num int
+}
+
+type HometaskWithProblems struct {
+	Hometask *Hometask
+	Problems []*ProblemInfo
+	Links []*LinkInfo
+}
+
+type ProblemInfo struct {
+	Problemid 	int
+	Statement 	string
+	Maxscore	int
+}
+
+type LinkInfo struct {
+	Linkid 		int
+	Url	 		string
+	Linkname	string
+}
+
+type RowOfTable struct {
+	User *UserName
+	Scores []int
 }

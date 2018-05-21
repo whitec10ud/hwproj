@@ -43,7 +43,7 @@ func (p *pgDb) prepareUsersSqlStatements() (err error) {
 	}
 
 	if p.sqlSelectPerson, err = p.dbConn.Prepare(
-		"SELECT firstname, surname, email, type FROM users WHERE userid = $1",
+		"SELECT firstname, surname, email, type, userid FROM users WHERE userid = $1",
 	); err != nil {
 		return err
 	}
@@ -56,6 +56,12 @@ func (p *pgDb) prepareUsersSqlStatements() (err error) {
 
 	if p.sqlUpdatePerson, err = p.dbConn.Prepare(
 		"UPDATE users SET firstname = $1, surname = $2, email = $3, password = $4 WHERE userid = $5",
+	); err != nil {
+		return err
+	}
+
+	if p.sqlInsertAdmin, err = p.dbConn.Prepare(
+		"INSERT INTO users(firstname, surname, email, password, type) VALUES('Admin','Admin', $1,$2, 'admin');",
 	); err != nil {
 		return err
 	}
@@ -105,7 +111,7 @@ func (p *pgDb) Exists(data model.EntryData) (int, error) {
 func (p *pgDb) SelectPerson(id int) (model.UserInfo, error) {
 	row := p.sqlSelectPerson.QueryRow(id)
 	var user model.UserInfo
-	switch err := row.Scan(&user.FirstName, &user.Surname, &user.Email, &user.Type); err {
+	switch err := row.Scan(&user.FirstName, &user.Surname, &user.Email, &user.Type, &user.Userid); err {
 	case sql.ErrNoRows:
 		fmt.Println("There is no users with this uid!")
 	case nil:
@@ -119,4 +125,12 @@ func (p *pgDb) UpdatePerson(person model.Person) (error) {
 		return err
 	}
 	return nil
+}
+
+func (p *pgDb) AddAdmin() {
+	adm := model.NewPerson(0, "", "", "admin@gmail.com", "admin")
+	print(adm.Password)
+	if _, err := p.sqlInsertAdmin.Exec(adm.Email, adm.Password); err != nil {
+		fmt.Println(err)
+	}
 }

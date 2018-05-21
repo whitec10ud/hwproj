@@ -1,12 +1,10 @@
-let { Button,
-    FormGroup,
-    ControlLabel,
-    FormControl,
-    Grid,
-    Row, Col,
-    HelpBlock} = ReactBootstrap;
+import React from 'react';
+import { connect } from 'react-redux';
+import { Button, FormGroup, ControlLabel, FormControl, Col } from 'react-bootstrap';
+import { startLoginProcess } from '../reducers/auth/auth.action';
+import {withRouter} from "react-router-dom";
 
-class Auth extends React.Component {
+class SignInImpl extends React.Component {
     constructor(props) {
         super(props);
         this.state = {
@@ -14,7 +12,6 @@ class Auth extends React.Component {
             password: ""
         };
         this.handleInputChange = this.handleInputChange.bind(this);
-        this.handleSubmit = this.handleSubmit.bind(this);
     }
 
     handleInputChange(event) {
@@ -24,26 +21,10 @@ class Auth extends React.Component {
         this.setState({[name]: value});
     }
 
-    handleSubmit(event) {
-        axios.defaults.withCredentials = true
-        axios.post('/sign_in', {
-                 'email': this.state.email,
-                 'pass': this.state.password}
-            //withCredentials = true,
-        ).then(function (response) {
-            window.location = "/";
-            console.log(response);
-        })
-            .catch(function (error) {
-                console.log(error);
-            });
-        event.preventDefault();
-        action="http://example.com/vote"
-    }
-
     render() {
         return (
-            <form onSubmit={this.handleSubmit}>
+        <Col xs={6} xsOffset={3}>
+            <form onSubmit={e => { e.preventDefault(); this.props.onLoginClicked(this.state.email, this.state.password); }}>
                 <FormGroup>
                     <ControlLabel>
                         Email:
@@ -68,21 +49,13 @@ class Auth extends React.Component {
                 </FormGroup>
                 <Button type="submit">Submit</Button>
             </form>
+        </Col>
         );
     }
 }
 
-class LoginControl extends React.Component {
-    render() {
-        return (
-            <Grid>
-                <Row className="show-grid">
-                    <Col xs={6} xsOffset={3}>
-                        <Auth/>
-                    </Col>
-                </Row>
-            </Grid>
-        );
-    }
-}
-ReactDOM.render(<LoginControl />, document.getElementById('root'));
+const mapDispatchToProps = (dispatch)  => ({
+    onLoginClicked: (em, pass) => { dispatch(startLoginProcess(em, pass)); }
+});
+
+export const SignIn = withRouter(connect(null, mapDispatchToProps)(SignInImpl));
