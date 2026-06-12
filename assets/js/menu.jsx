@@ -22,7 +22,7 @@ function getCookie(name) {
 class MenuCourse extends React.Component{
     render() {
         return (
-            <MenuItem key={this.props.index}  href={'courses/' + this.props.id}>{this.props.name}</MenuItem>
+            <MenuItem key={this.props.index}  href={'courses/test/' + this.props.id}>{this.props.name}</MenuItem>
         );
     }
 }
