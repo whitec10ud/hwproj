@@ -27,6 +27,14 @@ class MenuCourse extends React.Component{
     }
 }
 
+class MenuCourse2 extends React.Component{
+    render() {
+        return (
+            <MenuItem key={this.props.index}  href={'courses/' + this.props.id}>{this.props.name}</MenuItem>
+        );
+    }
+}
+
 class Menu extends React.Component {
     constructor(props) {
         super(props);
