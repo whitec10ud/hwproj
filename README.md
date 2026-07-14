@@ -7,3 +7,6 @@ To install:
    all you need).
 
 1. You need Go, preferably the latest version (1.8).
+## Worktree review test
+
+This paragraph was added to test opening a PR in a Git worktree (IJPL-242111).
