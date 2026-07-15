@@ -1,0 +1,7 @@
+Review mode demo file for IJPL-249925.
+
+line 1: alpha
+line 2: bravo
+line 3: charlie
+line 4: delta
+line 5: echo
